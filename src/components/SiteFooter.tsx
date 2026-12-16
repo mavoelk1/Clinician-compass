@@ -7,7 +7,7 @@ export function SiteFooter() {
           tax, or financial advice. Talk to a qualified attorney, accountant, or financial planner
           before making decisions.
         </p>
-        <p className="mt-2">© {new Date().getFullYear()} Clinician Compass</p>
+        <p className="mt-2">© Clinician Compass</p>
       </div>
     </footer>
   );
