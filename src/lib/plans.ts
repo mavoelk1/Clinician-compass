@@ -1,0 +1,41 @@
+export type PlanId = "student" | "dentist";
+
+export interface Plan {
+  id: PlanId;
+  name: string;
+  audience: string;
+  monthly: number;
+  annual: number;
+  features: string[];
+}
+
+export const PLANS: Plan[] = [
+  {
+    id: "student",
+    name: "Student",
+    audience: "D1 to D4 with a school email",
+    monthly: 10,
+    annual: 100,
+    features: [
+      "Personal career roadmap",
+      "Specialty explorer",
+      "Student loan repayment simulator",
+      "AI career coach",
+    ],
+  },
+  {
+    id: "dentist",
+    name: "Dentist",
+    audience: "Every practicing dentist, first job to retirement",
+    monthly: 19,
+    annual: 190,
+    features: [
+      "Everything in Student",
+      "Contract red-flag checker",
+      "Job offer comparison",
+      "Buy vs start-up ownership calculator",
+      "Practice valuation estimator",
+      "Transition and retirement planner",
+    ],
+  },
+];
