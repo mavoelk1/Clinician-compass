@@ -3,7 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { canUseTool } from "@/lib/entitlements";
 import type { PlanId } from "@/lib/plans";
 
-const SIGNED_IN_ONLY = ["/account", "/profile", "/roadmap"];
+const SIGNED_IN_ONLY = ["/account", "/profile", "/roadmap", "/coach"];
 
 /**
  * Refreshes the Supabase session cookie on each navigation, keeps signed-out users out of member pages,

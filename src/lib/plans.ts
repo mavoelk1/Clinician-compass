@@ -21,7 +21,7 @@ export const PLANS: Plan[] = [
       "Dental school matcher",
       "Specialty explorer",
       "Student loan repayment simulator",
-      "AI career coach",
+      "AI career coach (15 messages a day)",
     ],
   },
   {
@@ -32,6 +32,7 @@ export const PLANS: Plan[] = [
     annual: 190,
     features: [
       "Everything in Student",
+      "AI career coach (40 messages a day)",
       "Contract red-flag checker",
       "Job offer comparison",
       "Buy vs start-up ownership calculator",
