@@ -8,11 +8,11 @@ export default function Home() {
       <section className="bg-gradient-to-b from-teal-50 to-white">
         <div className="mx-auto max-w-6xl px-6 py-24 text-center">
           <h1 className="mx-auto max-w-3xl text-5xl font-bold tracking-tight text-slate-900">
-            Your career coach from dental school to retirement
+            Your career coach from pre-dental to retirement
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600">
             Clinician Compass turns the big decisions of a dental career into clear next steps:
-            your first contract, your loans, buying a practice, and planning your exit.
+            getting into dental school, your first contract, your loans, buying a practice, and planning your exit.
           </p>
           <div className="mt-10 flex justify-center gap-4">
             <Link href="/pricing" className="rounded-md bg-teal-700 px-6 py-3 font-medium text-white hover:bg-teal-800">
@@ -30,7 +30,7 @@ export default function Home() {
         <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600">
           Your roadmap updates as your career moves. Here is what we help with at each stage.
         </p>
-        <ol className="mt-12 grid gap-6 md:grid-cols-5">
+        <ol className="mt-12 grid gap-6 md:grid-cols-3 lg:grid-cols-6">
           {STAGES.map((stage, i) => (
             <li key={stage.id} className="flex flex-col rounded-xl border border-slate-200 p-5">
               <span className="text-xs font-semibold uppercase tracking-wide text-teal-700">

@@ -1,8 +1,8 @@
 # Clinician Compass
 
-A subscription career coach for dentists, from dental school to retirement.
+A subscription career coach for dentists, from pre-dental to retirement.
 
-- **Plans:** Student $10/month or $100/year, Dentist $19/month or $190/year.
+- **Plans:** Student (pre-dental and dental) $10/month or $100/year, Dentist $19/month or $190/year.
 - **Stack:** Next.js 16 (App Router), Tailwind, Supabase (auth + Postgres), Stripe Billing.
 
 ## What's here
@@ -30,6 +30,7 @@ Import the repo into Vercel, add the same environment variables, and set `NEXT_P
 
 ## Not yet built
 
+- More schools in `src/data/dental-schools.ts` (7 so far, each cited)
 - Gating tools behind an active membership (tools are open as a free preview for now)
 - Career Profile form and personal roadmap
 - AI career coach

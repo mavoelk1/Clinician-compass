@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Career tools | Clinician Compass" };
 
 const TOOLS = [
+  { href: "/tools/school-match", stage: "Pre-dental", name: "Dental school matcher", desc: "See which schools are a likely, target, or reach fit for your GPA, science GPA and DAT." },
   { href: "/tools/debt", stage: "Dental student", name: "Loan repayment simulator", desc: "See your payment, payoff date and total interest, and what extra payments save." },
   { href: "/tools/contract", stage: "New associate", name: "Contract red-flag checker", desc: "Paste an associate contract and get the clauses to question and what's missing." },
   { href: "/tools/offer", stage: "New associate", name: "Job offer comparison", desc: "Compare two offers on guarantee, percentage, lab fees and benefits." },

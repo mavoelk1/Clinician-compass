@@ -9,7 +9,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Clinician Compass | Career planning for dentists",
   description:
-    "A career coach for dentists from dental school to retirement: contracts, debt, ownership, valuation and transition tools.",
+    "A career coach for dentists from pre-dental to retirement: contracts, debt, ownership, valuation and transition tools.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

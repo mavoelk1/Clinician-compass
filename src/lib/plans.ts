@@ -13,11 +13,12 @@ export const PLANS: Plan[] = [
   {
     id: "student",
     name: "Student",
-    audience: "D1 to D4 with a school email",
+    audience: "Pre-dental and dental students, with a school email",
     monthly: 10,
     annual: 100,
     features: [
       "Personal career roadmap",
+      "Dental school matcher",
       "Specialty explorer",
       "Student loan repayment simulator",
       "AI career coach",

@@ -8,6 +8,13 @@ export interface Stage {
 
 export const STAGES: Stage[] = [
   {
+    id: "predental",
+    name: "Pre-dental",
+    years: "College",
+    questions: ["Which schools fit my GPA and DAT?", "Which prerequisites am I missing?", "In-state or out-of-state?"],
+    tool: { href: "/tools/school-match", label: "Dental school matcher" },
+  },
+  {
     id: "student",
     name: "Dental student",
     years: "D1 to D4",
