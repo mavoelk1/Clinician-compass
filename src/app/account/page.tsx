@@ -53,7 +53,10 @@ async function AccountPageContent({ searchParams }: Pick<PageProps<"/account">, 
       </div>
 
       <div className="mt-8 flex items-center justify-between">
-        <Link href="/tools" className="font-medium text-teal-700 hover:underline">Go to your tools →</Link>
+        <div className="flex gap-6">
+          <Link href="/roadmap" className="font-medium text-teal-700 hover:underline">Your roadmap →</Link>
+          <Link href="/tools" className="font-medium text-teal-700 hover:underline">Your tools →</Link>
+        </div>
         <form action={signOut}>
           <button className="text-sm text-slate-500 hover:text-slate-800">Sign out</button>
         </form>

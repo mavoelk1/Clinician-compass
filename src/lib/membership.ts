@@ -28,3 +28,11 @@ export async function getMembership(): Promise<Membership | null> {
     active: data?.status === "active" || data?.status === "trialing",
   };
 }
+
+export async function getProfile() {
+  const user = await getUser();
+  if (!user) return null;
+  const supabase = await createClient();
+  const { data } = await supabase.from("career_profiles").select("*").eq("user_id", user.id).maybeSingle();
+  return (data as import("./profile").CareerProfile | null) ?? null;
+}

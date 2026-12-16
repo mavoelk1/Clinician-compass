@@ -8,6 +8,7 @@ export function SiteHeader() {
           Clinician Compass
         </Link>
         <div className="flex items-center gap-6 text-sm text-slate-700">
+          <Link href="/roadmap" className="hover:text-teal-700">My roadmap</Link>
           <Link href="/tools" className="hover:text-teal-700">Tools</Link>
           <Link href="/pricing" className="hover:text-teal-700">Pricing</Link>
           <Link href="/login" className="rounded-md bg-teal-700 px-4 py-2 font-medium text-white hover:bg-teal-800">

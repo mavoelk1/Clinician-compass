@@ -13,12 +13,14 @@ A subscription career coach for dentists, from pre-dental to retirement.
 | Career tools (one per stage) | `src/app/tools/*`, logic in `src/lib/calc` |
 | Magic-link sign in | `src/app/login`, `src/app/auth/callback`, `src/proxy.ts` |
 | Subscriptions | `src/app/signup`, `src/app/api/checkout`, `src/app/api/portal`, `src/app/api/stripe/webhook` |
-| Database schema | `supabase/migrations/0001_init.sql` |
+| Career Profile and roadmap | `src/app/profile`, `src/app/roadmap`, logic in `src/lib/roadmap.ts` |
+| Plan access rules | `src/lib/entitlements.ts`, enforced in `src/proxy.ts` |
+| Database schema | `supabase/migrations/` (run in order) |
 
 ## Setup
 
 1. `npm install`
-2. Create a Supabase project, run `supabase/migrations/0001_init.sql` in its SQL editor, and add your site URL under Auth > URL configuration.
+2. Create a Supabase project, run each file in `supabase/migrations` in order in its SQL editor, and add your site URL under Auth > URL configuration.
 3. In Stripe, create two products (Student, Dentist), each with a monthly and an annual price. Turn on the Customer Portal.
 4. Add a Stripe webhook to `https://<your-site>/api/stripe/webhook` for `customer.subscription.created`, `.updated` and `.deleted`.
 5. Copy `.env.example` to `.env.local` and fill in the keys and price IDs.
@@ -31,6 +33,4 @@ Import the repo into Vercel, add the same environment variables, and set `NEXT_P
 ## Not yet built
 
 - Licensing: school stats come from Booster Prep pages that report ADEA data; consider licensing ADEA data before a paid launch
-- Gating tools behind an active membership (tools are open as a free preview for now)
-- Career Profile form and personal roadmap
 - AI career coach

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { FREE_TOOLS } from "@/lib/entitlements";
 
 export const metadata: Metadata = { title: "Career tools | Clinician Compass" };
 
@@ -21,7 +22,10 @@ export default function ToolsPage() {
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {TOOLS.map((t) => (
           <Link key={t.href} href={t.href} className="rounded-xl border border-slate-200 p-6 hover:border-teal-600 hover:shadow-sm">
-            <span className="text-xs font-semibold uppercase tracking-wide text-teal-700">{t.stage}</span>
+            <span className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+              {t.stage}
+              {FREE_TOOLS.includes(t.href) ? " · Free" : " · Members"}
+            </span>
             <h2 className="mt-2 text-lg font-semibold">{t.name}</h2>
             <p className="mt-2 text-sm text-slate-600">{t.desc}</p>
           </Link>
