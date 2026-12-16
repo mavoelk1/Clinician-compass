@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Field, ToolShell } from "@/components/Field";
 import { DENTAL_SCHOOLS } from "@/data/dental-schools";
 import { matchSchools, type Fit } from "@/lib/calc/schoolMatch";
@@ -10,6 +10,10 @@ const FIT_STYLE: Record<Fit, string> = {
   Target: "bg-amber-100 text-amber-900",
   Reach: "bg-rose-100 text-rose-900",
 };
+
+const STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","PR","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
+
+const usd = (v: number | null) => (v == null ? "not reported" : `$${v.toLocaleString("en-US")}`);
 
 const PREREQS = [
   "Biology with lab (usually 2 semesters)",
@@ -27,9 +31,9 @@ export function SchoolMatchTool() {
   const [sciGpa, setSciGpa] = useState(3.6);
   const [dat, setDat] = useState(450);
   const [state, setState] = useState("");
+  const [filter, setFilter] = useState<Fit | "All">("All");
 
   const datNew = Math.round(toNewScale(dat));
-  const states = useMemo(() => [...new Set(DENTAL_SCHOOLS.map((s) => s.state))].sort(), []);
   const matches = matchSchools({ gpa, sciGpa, datAA: datNew, state }, DENTAL_SCHOOLS);
   const counts = { Likely: 0, Target: 0, Reach: 0 } as Record<Fit, number>;
   matches.forEach((m) => counts[m.fit]++);
@@ -50,8 +54,8 @@ export function SchoolMatchTool() {
           <label className="block text-sm">
             <span className="text-slate-700">State of residence</span>
             <select value={state} onChange={(e) => setState(e.target.value)} className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2">
-              <option value="">Other / not listed</option>
-              {states.map((s) => <option key={s}>{s}</option>)}
+              <option value="">Choose your state</option>
+              {STATES.map((s) => <option key={s}>{s}</option>)}
             </select>
           </label>
           <div className="rounded-lg bg-slate-50 p-4 text-sm">
@@ -64,11 +68,19 @@ export function SchoolMatchTool() {
         </div>
 
         <div>
-          <p className="text-sm text-slate-600">
-            {counts.Likely} likely · {counts.Target} target · {counts.Reach} reach, out of {matches.length} schools in our database so far.
-          </p>
+          <div className="flex flex-wrap gap-2">
+            {(["All", "Likely", "Target", "Reach"] as const).map((f) => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`rounded-full border px-3 py-1 text-sm ${filter === f ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 hover:bg-slate-50"}`}
+              >
+                {f === "All" ? `All ${matches.length}` : `${f} ${counts[f]}`}
+              </button>
+            ))}
+          </div>
           <ul className="mt-4 space-y-3">
-            {matches.map((m) => (
+            {matches.filter((m) => filter === "All" || m.fit === filter).map((m) => (
               <li key={m.school.id} className="rounded-xl border border-slate-200 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
@@ -79,10 +91,11 @@ export function SchoolMatchTool() {
                   </div>
                   <span className={`rounded-full px-3 py-1 text-sm font-medium ${FIT_STYLE[m.fit]}`}>{m.fit}</span>
                 </div>
-                <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
+                <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
                   <div><dt className="text-slate-500">Avg GPA</dt><dd>{m.school.meanGpa.toFixed(2)}</dd></div>
                   <div><dt className="text-slate-500">Avg science GPA</dt><dd>{m.school.meanSciGpa?.toFixed(2) ?? "not published"}</dd></div>
-                  <div><dt className="text-slate-500">Avg DAT AA</dt><dd>{m.school.meanDatAA} <span className={m.datGap >= 0 ? "text-teal-700" : "text-rose-700"}>({m.datGap >= 0 ? "+" : ""}{Math.round(m.datGap)})</span></dd></div>
+                  <div><dt className="text-slate-500">Avg DAT AA</dt><dd>{m.school.meanDatAA} <span className="text-slate-400">({m.school.meanDatAAOld})</span> <span className={m.datGap >= 0 ? "text-teal-700" : "text-rose-700"}>{m.datGap >= 0 ? "+" : ""}{Math.round(m.datGap)}</span></dd></div>
+                  <div><dt className="text-slate-500">1st-year tuition</dt><dd>{usd(state === m.school.state ? m.school.tuitionInState : m.school.tuitionOutOfState)}</dd></div>
                 </dl>
                 {m.residencyWarning && (
                   <p className="mt-2 text-sm text-rose-700">
@@ -90,7 +103,7 @@ export function SchoolMatchTool() {
                   </p>
                 )}
                 <p className="mt-2 text-xs text-slate-500">
-                  {m.school.classLabel}. {m.school.note} <a href={m.school.source} target="_blank" rel="noreferrer" className="underline">Source</a>
+                  {m.school.classLabel}, {m.school.residentSharePct}% in-state.{m.school.note ? ` ${m.school.note}` : ""} <a href={m.school.source} target="_blank" rel="noreferrer" className="underline">Source</a>
                 </p>
               </li>
             ))}

@@ -30,7 +30,7 @@ Import the repo into Vercel, add the same environment variables, and set `NEXT_P
 
 ## Not yet built
 
-- More schools in `src/data/dental-schools.ts` (7 so far, each cited)
+- Licensing: school stats come from Booster Prep pages that report ADEA data; consider licensing ADEA data before a paid launch
 - Gating tools behind an active membership (tools are open as a free preview for now)
 - Career Profile form and personal roadmap
 - AI career coach
