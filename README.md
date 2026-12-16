@@ -24,7 +24,7 @@ A subscription career coach for dentists, from pre-dental to retirement.
 2. Create a Supabase project, run each file in `supabase/migrations` in order in its SQL editor, and add your site URL under Auth > URL configuration.
 3. In Stripe, create two products (Student, Dentist), each with a monthly and an annual price. Turn on the Customer Portal.
 4. Add a Stripe webhook to `https://<your-site>/api/stripe/webhook` for `customer.subscription.created`, `.updated` and `.deleted`.
-5. Create an Anthropic API key at console.anthropic.com and set `ANTHROPIC_API_KEY`.
+5. Optional, for the AI coach (paused for now): create an Anthropic API key at console.anthropic.com, set `ANTHROPIC_API_KEY`, and set `COACH_ENABLED=true`.
 6. Copy `.env.example` to `.env.local` and fill in the keys and price IDs.
 7. `npm run dev`
 

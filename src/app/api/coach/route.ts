@@ -5,6 +5,7 @@ import { memberContext } from "@/lib/coach/context";
 import { DAILY_COACH_LIMIT, MAX_HISTORY_MESSAGES, MAX_MESSAGE_CHARS } from "@/lib/coach/limits";
 import type { CareerProfile } from "@/lib/profile";
 import type { PlanId } from "@/lib/plans";
+import { COACH_ENABLED } from "@/lib/features";
 
 const anthropic = new Anthropic();
 
@@ -24,6 +25,7 @@ function parseHistory(body: unknown): ChatTurn[] | null {
 
 /** Streams the coach's reply as plain text. Members only, with a daily message cap per plan. */
 export async function POST(request: Request) {
+  if (!COACH_ENABLED) return new Response("The coach is coming soon.", { status: 503 });
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return new Response("Please sign in.", { status: 401 });
