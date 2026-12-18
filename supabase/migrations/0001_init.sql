@@ -14,6 +14,7 @@ create table if not exists public.subscriptions (
 alter table public.subscriptions enable row level security;
 
 -- Members can read their own subscription; no client writes.
+drop policy if exists "read own subscription" on public.subscriptions;
 create policy "read own subscription" on public.subscriptions
   for select using (auth.uid() = user_id);
 
@@ -32,9 +33,12 @@ create table if not exists public.career_profiles (
 
 alter table public.career_profiles enable row level security;
 
+drop policy if exists "read own profile" on public.career_profiles;
 create policy "read own profile" on public.career_profiles
   for select using (auth.uid() = user_id);
+drop policy if exists "insert own profile" on public.career_profiles;
 create policy "insert own profile" on public.career_profiles
   for insert with check (auth.uid() = user_id);
+drop policy if exists "update own profile" on public.career_profiles;
 create policy "update own profile" on public.career_profiles
   for update using (auth.uid() = user_id);
