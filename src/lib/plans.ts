@@ -33,6 +33,8 @@ export const PLANS: Plan[] = [
     features: [
       "Everything in Student",
       "AI career coach (coming soon)",
+      "\"Should I take this job?\" offer checker",
+      "CE tracker with PDF certificates",
       "Contract red-flag checker",
       "Job offer comparison",
       "Buy vs start-up ownership calculator",
