@@ -14,6 +14,7 @@ export async function sendMagicLink(formData: FormData) {
     email,
     options: { emailRedirectTo: `${siteUrl()}/auth/callback?next=${encodeURIComponent(next)}` },
   });
+  if (error) console.error("sendMagicLink failed:", error.status, error.code, error.message);
   redirect(error ? `/login?error=send&next=${encodeURIComponent(next)}` : "/login?sent=1");
 }
 
